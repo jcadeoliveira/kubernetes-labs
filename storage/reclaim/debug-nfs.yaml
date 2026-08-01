@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug-nfs
+spec:
+  restartPolicy: Never
+  containers:
+  - name: debug
+    image: busybox
+    command: ["sleep", "3600"]  # Mantém o pod ativo 1h
+    volumeMounts:
+    - name: nfs-storage
+      mountPath: /mnt
+  volumes:
+  - name: nfs-storage
+    persistentVolumeClaim:
+      claimName: myclaim-retain

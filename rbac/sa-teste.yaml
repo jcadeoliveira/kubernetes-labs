@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sa-test
+spec:
+  serviceAccountName: default
+  restartPolicy: Never
+  containers:
+  - name: debug
+    image: nicolaka/netshoot:latest
+    command: ["sleep", "3600"]
+
+    

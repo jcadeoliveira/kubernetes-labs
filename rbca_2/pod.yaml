@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rbac-test-pod
+  namespace: default
+spec:
+  serviceAccountName: rbac-test
+  containers:
+  - name: test
+    image: busybox
+    command: ["sleep", "3600"]

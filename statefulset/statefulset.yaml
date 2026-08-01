@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: nginx
+  name: nginx-master
+spec:
+  serviceName: nginx
+  replicas: 3 
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        volumeMounts:
+           - name: nginx-html
+             mountPath:  "/user/share/nginx/html" 
+  volumeClaimTemplates:
+    - metadata: 
+        name: nginx-html
+      spec:
+        accessModes: ["ReadWriteOnce"]  
+        resources:
+          requests:
+             storage: 1G  

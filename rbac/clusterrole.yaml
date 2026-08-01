@@ -1,0 +1,30 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  # "namespace" omitted since ClusterRoles are not namespaced
+  name: nginx-ro
+  namespace: ingress-nginx
+rules:
+- apiGroups: 
+  - ""
+  resources: 
+  - pods
+  verbs: 
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+# This cluster role binding allows anyone in the "manager" group to read secrets in any namespace.
+kind: RoleBinding
+metadata:
+  name: nginx-ro
+  namespace: ingress-nginx
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: nginx-ro
+subjects:
+- kind: ServiceAccount
+  name: kubectl # Name is case sensitive
+  namespace: default
+
+
